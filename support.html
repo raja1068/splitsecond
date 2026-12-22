@@ -1,0 +1,296 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Support – SplitSecond</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        :root {
+          --primary: #7C3AED; --primary-light: #A78BFA; --primary-dark: #5B21B6;
+          --secondary: #06D6A0;
+          --accent-orange: #F59E0B;
+          --accent-red: #EF4444;
+          --text-primary: #F1F5F9; --text-secondary: #94A3B8; --text-muted: #64748B;
+          --radius: 20px; --radius-sm: 12px;
+          --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+        }
+        HTML, BODY {
+          font-family:'Inter',sans-serif; background:#0B0815; color:var(--text-primary);
+          min-height:100%; -webkit-tap-highlight-color: transparent;
+        }
+        #app {
+          display:flex; flex-direction:column; min-height:100vh; max-width:480px; margin:0 auto;
+          background: radial-gradient(ellipse at 20% 20%, #1A1030, #0B0815 80%);
+          position:relative; overflow:hidden; box-shadow:0 0 60px rgba(124,58,237,0.15);
+          padding:16px 16px 40px;
+        }
+        .orb { position:absolute; border-radius:50%; filter:blur(80px); pointer-events:none; opacity:0.35; z-index:0; animation:orbFloat 12s ease-in-out infinite alternate; }
+        .orb-1 { width:300px; height:300px; background:#7C3AED; top:-80px; right:-80px; }
+        .orb-2 { width:250px; height:250px; background:#06D6A0; bottom:-60px; left:-60px; animation-delay:4s; }
+        .orb-3 { width:200px; height:200px; background:#EC4899; top:40%; left:-40px; animation-delay:8s; opacity:0.20; }
+        @keyframes orbFloat { 0%{ transform:translate(0,0) scale(1); } 100%{ transform:translate(30px,-30px) scale(1.1); } }
+
+        .content { position:relative; z-index:1; }
+
+        .top-bar { display:flex; align-items:center; justify-content:space-between; padding:8px 0 16px; }
+        .back-btn { background:none; border:none; color:var(--text-secondary); font-size:18px; cursor:pointer; padding:8px; display:flex; align-items:center; }
+        .back-btn:hover { color:var(--text-primary); }
+        .top-bar .label { font-size:12px; color:var(--text-secondary); }
+
+        .support-header { text-align:center; padding:8px 0 18px; }
+        .support-header .icon {
+          width:72px; height:72px; border-radius:22px; margin:0 auto 10px;
+          background:linear-gradient(135deg,var(--primary),var(--secondary));
+          display:flex; align-items:center; justify-content:center; font-size:30px; color:#fff;
+          box-shadow:0 8px 30px rgba(124,58,237,0.35);
+        }
+        .support-header h1 {
+          font-size:24px; font-weight:700;
+          background:linear-gradient(135deg,#fff,#A78BFA);
+          -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+        }
+        .support-header p { color:var(--text-secondary); font-size:14px; margin-top:6px; }
+
+        .card {
+          background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12);
+          border-radius:var(--radius); padding:16px 18px; margin-bottom:12px;
+          transition:var(--transition);
+        }
+        .card:hover { border-color:rgba(255,255,255,0.18); }
+
+        .email-card { text-align:center; }
+        .email-card .email-label { font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); font-weight:600; }
+        .email-card .email-address {
+          font-size:17px; font-weight:700; color:var(--primary-light);
+          margin:6px 0 12px; word-break:break-all; user-select:all;
+        }
+        .email-card .account-id {
+          font-size:12px; color:var(--text-secondary); margin-bottom:12px;
+        }
+        .email-card .account-id strong {
+          font-family:monospace; color:var(--text-primary);
+          background:rgba(255,255,255,0.06); padding:2px 8px; border-radius:6px;
+        }
+
+        .btn {
+          display:inline-flex; align-items:center; justify-content:center; gap:8px;
+          padding:13px 22px; border-radius:var(--radius-sm); border:none;
+          font-weight:600; font-size:14px; cursor:pointer; transition:var(--transition);
+          text-decoration:none; font-family:inherit; width:100%;
+        }
+        .btn-primary { background:linear-gradient(135deg,var(--primary),var(--primary-dark)); color:#fff; box-shadow:0 4px 20px rgba(124,58,237,0.35); }
+        .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(124,58,237,0.45); }
+        .btn-secondary { background:rgba(255,255,255,0.08); color:var(--text-primary); border:1px solid rgba(255,255,255,0.12); }
+        .btn-secondary:hover { background:rgba(255,255,255,0.14); }
+        .btn-outline { background:transparent; color:var(--text-primary); border:1.5px solid rgba(255,255,255,0.20); }
+        .btn-outline:hover { background:rgba(255,255,255,0.06); }
+        .btn-sm { padding:10px 16px; font-size:13px; }
+
+        .btn-stack { display:flex; flex-direction:column; gap:10px; margin-top:12px; }
+
+        .section-title { font-size:15px; font-weight:600; margin:18px 0 10px; display:flex; align-items:center; gap:8px; }
+
+        .faq-item {
+          border-bottom:1px solid rgba(255,255,255,0.06);
+          padding:12px 0;
+        }
+        .faq-item:last-child { border-bottom:none; padding-bottom:0; }
+        .faq-q {
+          display:flex; align-items:center; justify-content:space-between; gap:10px;
+          font-size:14px; font-weight:600; cursor:pointer; color:var(--text-primary);
+          background:none; border:none; width:100%; text-align:left; font-family:inherit;
+          padding:0;
+        }
+        .faq-q i { color:var(--text-muted); transition:transform .25s ease; font-size:12px; }
+        .faq-item.open .faq-q i { transform:rotate(180deg); }
+        .faq-a {
+          display:none; font-size:13px; color:var(--text-secondary);
+          line-height:1.6; margin-top:8px;
+        }
+        .faq-item.open .faq-a { display:block; }
+
+        .response-note {
+          font-size:12px; color:var(--text-muted); text-align:center;
+          margin-top:14px; line-height:1.5;
+        }
+        .response-note i { color:var(--secondary); margin-right:4px; }
+
+        .toast {
+          position:fixed; bottom:30px; left:50%; transform:translateX(-50%);
+          background:rgba(15,10,26,0.95); border:1px solid rgba(255,255,255,0.10);
+          border-radius:var(--radius-sm); padding:10px 20px; font-size:13px;
+          font-weight:500; color:var(--text-primary); z-index:200; opacity:0;
+          transition:opacity .3s ease; pointer-events:none; max-width:90%;
+          text-align:center; box-shadow:0 8px 40px rgba(0,0,0,0.45);
+        }
+        .toast.show { opacity:1; }
+
+        @media (min-width:640px) {
+          #app { border-radius:28px; margin-top:20px; min-height:calc(100vh - 40px); max-height:820px; overflow-y:auto; }
+        }
+    </style>
+</head>
+<body>
+<div id="app">
+    <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+
+    <div class="content">
+        <div class="top-bar">
+            <button class="back-btn" id="backBtn" aria-label="Back"><i class="fas fa-arrow-left"></i></button>
+            <span class="label">Support</span>
+        </div>
+
+        <div class="support-header">
+            <div class="icon"><i class="fas fa-envelope-open-text"></i></div>
+            <h1>Contact Support</h1>
+            <p>We're here to help you with SplitSecond.</p>
+        </div>
+
+        <div class="card email-card">
+            <div class="email-label">Support Email</div>
+            <div class="email-address">masoomindia7@gmail.com</div>
+            <div class="account-id">Your Account ID: <strong id="accountId">—</strong></div>
+            <div class="btn-stack">
+                <button class="btn btn-primary" id="emailBtn">
+                    <i class="fas fa-paper-plane"></i> Open Email App
+                </button>
+                <button class="btn btn-secondary" id="copyBtn">
+                    <i class="fas fa-copy"></i> Copy Support Message
+                </button>
+            </div>
+        </div>
+
+        <div class="section-title"><i class="fas fa-circle-question" style="color:var(--primary-light);"></i> Quick Help</div>
+
+        <div class="card" style="padding:6px 18px;">
+            <div class="faq-item">
+                <button class="faq-q">I bought Sparks but they didn't appear <i class="fas fa-chevron-down"></i></button>
+                <div class="faq-a">Open the Store → tap “Restore Purchases”. If Sparks still don't appear, email us with your Account ID and the purchase receipt from your app store.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q">How do I cancel SplitSecond Plus? <i class="fas fa-chevron-down"></i></button>
+                <div class="faq-a">Subscriptions are managed by your app store. Go to your device's app store → Subscriptions → SplitSecond Plus → Cancel. You can also email us for guidance.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q">A challenge timer isn't counting down <i class="fas fa-chevron-down"></i></button>
+                <div class="faq-a">Close and reopen the challenge. If it still freezes, send us your device model and a short description of what happened.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q">Can I report inappropriate content? <i class="fas fa-chevron-down"></i></button>
+                <div class="faq-a">Yes. Email us with the challenge title and the creator's name. We review every report and remove content that violates our safety rules.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q">How do I reset my avatar or profile? <i class="fas fa-chevron-down"></i></button>
+                <div class="faq-a">Go to Profile → Edit Profile or Change Avatar. If you're locked out, email us with your Account ID for verification.</div>
+            </div>
+        </div>
+
+        <div class="response-note">
+            <i class="fas fa-clock"></i> Typical response time: within 24 hours
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+</div>
+
+<script>
+    (function () {
+      'use strict';
+
+      const SUPPORT_EMAIL = 'masoomindia7@gmail.com';
+
+      // Read Account ID from URL (?account=SS-XXXX) or localStorage, fallback to placeholder
+      function getAccountId() {
+        const params = new URLSearchParams(window.location.search);
+        let id = params.get('account');
+        if (!id) {
+          try { id = localStorage.getItem('splitsecond_account_id'); } catch (e) {}
+        }
+        if (!id) id = 'Not signed in';
+        return id;
+      }
+
+      const accountId = getAccountId();
+      document.getElementById('accountId').textContent = accountId;
+
+      function buildMessage() {
+        return (
+          'Hello SplitSecond Support,\n\n' +
+          'I need help with:\n' +
+          '[Please describe your issue here]\n\n' +
+          'Account ID: ' + accountId + '\n' +
+          'Device: ' + (navigator.userAgent || 'Unknown') + '\n' +
+          'App version: 1.0\n\n' +
+          'Thank you!'
+        );
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toast._hide);
+        toast._hide = setTimeout(function () { toast.classList.remove('show'); }, 2600);
+      }
+
+      function copyToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('📋 Message copied to clipboard');
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const el = document.createElement('textarea');
+        el.value = text;
+        el.style.position = 'fixed';
+        el.style.opacity = '0';
+        document.body.appendChild(el);
+        el.select();
+        try { document.execCommand('copy'); showToast('📋 Message copied to clipboard'); }
+        catch (e) { showToast('Copy failed — please select and copy manually.'); }
+        document.body.removeChild(el);
+      }
+
+      document.getElementById('emailBtn').addEventListener('click', function () {
+        const subject = encodeURIComponent('SplitSecond Support Request');
+        const body = encodeURIComponent(buildMessage());
+        window.location.href = 'mailto:' + SUPPORT_EMAIL + '?subject=' + subject + '&body=' + body;
+        showToast('📧 Opening your email app…');
+      });
+
+      document.getElementById('copyBtn').addEventListener('click', function () {
+        copyToClipboard(buildMessage());
+      });
+
+      // FAQ accordion
+      document.querySelectorAll('.faq-q').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          this.parentElement.classList.toggle('open');
+        });
+      });
+
+      // Back button: prefer history back, else close / go to app
+      document.getElementById('backBtn').addEventListener('click', function () {
+        if (window.history.length > 1) {
+          window.history.back();
+        } else if (window.Android && window.Android.closeSupport) {
+          window.Android.closeSupport();
+        } else {
+          window.location.href = 'index.html';
+        }
+      });
+    })();
+</script>
+</body>
+</html>
